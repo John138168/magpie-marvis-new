@@ -11,6 +11,7 @@
 
 import { BASE_V1, DEFAULT_MODEL, DISPLAY_BY_SLOT, PROVIDER, canonicalModelId, isUnavailableModel, FIRST_LINE_OPTION_KEY } from "../context.mjs"
 import { llmHeaders } from "../marvis/protocol.mjs"
+import { setExternalUskeyUrl } from "../marvis/fingerprint.mjs"
 import { normalizeTools } from "../marvis/tool-schema.mjs"
 import { InvalidImageError, normalizeMessages } from "../marvis/images.mjs"
 import {
@@ -145,6 +146,23 @@ function firstLineOption(input, options) {
   const blocked = switched("first_line_fallback", true)
   const mode = always ? "always" : blocked ? "blocked" : "off"
   return { mode, text }
+}
+
+/**
+ * Linux 版：插件选项 JSON 里的 `uskeyUrl`（magpie 供应商卡片 → 选项）。
+ * 填了就用它当外部出票地址（优先于 MARVIS_USKEY_URL / native/uskey-url.txt）。
+ * 没填 / 不是字符串 → 返回 ""，让 fingerprint 走原来的回落。
+ */
+function uskeyUrlOption(options) {
+  let opts = options
+  if (typeof opts === "string") {
+    try {
+      opts = JSON.parse(opts)
+    } catch {
+      opts = {}
+    }
+  }
+  return typeof opts?.uskeyUrl === "string" ? opts.uskeyUrl.trim() : ""
 }
 
 /**
@@ -419,6 +437,8 @@ export function loaderHook(input, options = {}) {
             } catch {
               /* 不是 JSON 就用默认槽位，交给上游判 */
             }
+            // 每请求现读一次「选项里的 uskeyUrl」：改了不用重启（留空 = 回落 env/文件）
+            setExternalUskeyUrl(uskeyUrlOption(options))
             headers = await llmHeaders(creds, {
               // 槽位名写进 busInfo.model；请求体里的 model 与此一致
               model: payloadModel,

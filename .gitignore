@@ -1,3 +1,5 @@
 panel/vision-models.generated.js
 node_modules/
 .bun-tag
+__pycache__/
+*.pyc

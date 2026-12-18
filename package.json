@@ -1,7 +1,7 @@
 {
-  "name": "magpie-marvis-linux",
-  "version": "0.3.1-linux.1",
-  "description": "[Linux 版] magpie provider plugin for Tencent Marvis — 派生自 pigman18/magpie-marvis。Linux 上通过外部 uskey 出票服务使用（见 README）。",
+  "name": "magpie-marvis-new",
+  "version": "0.3.1-linux.2",
+  "description": "[Linux 版，不是 Windows 版] magpie provider plugin for Tencent Marvis — 派生自 pigman18/magpie-marvis。Linux 上用外部 uskey 出票（选项里的 uskeyUrl / MARVIS_USKEY_URL）",
   "type": "module",
   "main": "./index.mjs",
   "exports": "./index.mjs",
@@ -58,7 +58,8 @@
     "maxConcurrency": 2,
     "name": "腾讯 Marvis TENCENT",
     "options": {
-      "提示词首行替换": "You are Marvis, Tencent's AI assistant."
+      "提示词首行替换": "You are Marvis, Tencent's AI assistant.",
+      "uskeyUrl": ""
     },
     "panels": [
       {
@@ -92,17 +93,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/John138168/magpie-marvis-linux.git"
+    "url": "git+https://github.com/John138168/magpie-marvis-new.git"
   },
   "bugs": {
-    "url": "https://github.com/John138168/magpie-marvis-linux/issues"
+    "url": "https://github.com/John138168/magpie-marvis-new/issues"
   },
-  "homepage": "https://github.com/John138168/magpie-marvis-linux#readme",
+  "homepage": "https://github.com/John138168/magpie-marvis-new#readme",
   "optionsExample": {
     "_说明": "首行兜底：被上游内容过滤拦下时，把 system 首行换成不含任何 agent 产品名的句子重试一次。mode=off 只走内置白名单；blocked（默认）只在被拦后兜底；always 每个请求都换成 text。text 留空 = 内置兜底句 You are a helpful assistant.",
     "firstLine": {
       "mode": "blocked",
       "text": ""
-    }
+    },
+    "uskeyUrl": "Linux 出票服务地址，例如 http://10.0.2.2:4617/uskey（填了它就不用设 MARVIS_USKEY_URL / 写 native/uskey-url.txt）"
   }
 }

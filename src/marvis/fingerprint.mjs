@@ -237,8 +237,20 @@ function loadBeacon(appVersion) {
   }
 }
 
-/** 外部出票服务地址：环境变量优先，其次插件 native/uskey-url.txt */
+/** 插件选项「uskeyUrl」（magpie 供应商卡片 → 选项）里填的地址；空 = 没填 */
+let uskeyUrlOverride = ""
+
+/**
+ * 由 loader 每请求从插件选项里读一次，传进来。
+ * 传空串 = 清掉（回落到环境变量 / native/uskey-url.txt）。
+ */
+export function setExternalUskeyUrl(url) {
+  uskeyUrlOverride = String(url ?? "").trim()
+}
+
+/** 外部出票服务地址：插件选项 uskeyUrl → 环境变量 → 插件 native/uskey-url.txt */
 function uskeyUrl() {
+  if (uskeyUrlOverride) return uskeyUrlOverride
   const env = String(process.env.MARVIS_USKEY_URL || "").trim()
   if (env) return env
   for (const name of ["uskey-url.txt", "uskey_url.txt"]) {

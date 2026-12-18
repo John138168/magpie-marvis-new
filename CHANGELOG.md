@@ -3,13 +3,15 @@
 > 每个版本一节，**一条一行**，说用户能感知的变化。
 > 格式与规矩见 [UPDATING.md](./UPDATING.md)。
 
-## 0.3.1-linux.1 — 2026-12-18
+## 0.3.1-linux.2 — 2026-12-18
 
-**Linux 版（派生自 pigman18/magpie-marvis 0.3.1）**
+**Linux 版（派生自 pigman18/magpie-marvis 0.3.1，不是 Windows 版）**
 
 - 修 Linux 上 `findBrowser()` 永远返回 null 的 bug（候选路径写成了 `~/.config/google-chrome/chrome`，
   那是 profile 目录；现在找 `/usr/bin`、`/usr/local/bin`、`/snap/bin`、`$PATH` 下的真实浏览器二进制）
-- 出票失败时报错在 Linux 上给出明确提示（外部 `MARVIS_USKEY_URL` / `native/uskey-url.txt`）
+- 新增插件选项 `uskeyUrl`：供应商卡片「选项」JSON 里填出票地址（优先级：选项 → `MARVIS_USKEY_URL` → `native/uskey-url.txt`）
+- 新增 `tools/uskey-local-linux.py`：用 Android libqimei（Marvis-proxy-public 的 local/qemu 通道）在本机出票的桥接服务
+- 出票失败时报错在 Linux 上给出明确提示
 - 新增 `tools/uskey-server-windows.bat`（Windows 出票端一键脚本）与 `tools/set-uskey-url.sh`（Linux 写 uskey 地址）
 - README 重写为 Linux 版
 
